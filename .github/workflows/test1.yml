@@ -37,3 +37,11 @@ jobs:
 
       - name: Wyświetl listę plików po checkout
         run: ls -la
+
+      - name: Testujemy zmienne input
+        env:
+          KLIENT: ${{ inputs.wybor_klienta }}
+          OPERATOR: ${{ inputs.nazwa_operatora }}
+        run: |
+          printf 'Wybrałeś klienta: %s\n' "$KLIENT"
+          printf 'Podane imię i nazwisko: %s\n' "$OPERATOR"
