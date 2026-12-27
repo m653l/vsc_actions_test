@@ -1,7 +1,9 @@
 name: pierwszy_przeplyw
 
 on:
-  push:
+  # push:
+  schedule:
+    - cron: '*/5 * * * *'
 
 jobs:
   moje_pierwsze_zadanie:
