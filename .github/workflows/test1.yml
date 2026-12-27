@@ -7,7 +7,7 @@ on:
 
 jobs:
   moje_pierwsze_zadanie:
-    runs-on: debian13_runner1
+    runs-on: ubuntu-latest
     steps:
       - name: Sprawdzamy wersję Python
         run: python3 -V
