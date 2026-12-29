@@ -23,6 +23,11 @@ on:
 jobs:
   moje_pierwsze_zadanie:
     runs-on: ubuntu-latest
+    env:
+      NFT_URL: https://www.netfilter.org/projects/nftables/files/nftables-1.0.6.1.tar.xz
+      NFT_DIR: downloads
+      NFT_FILE: nftables-1.0.6.1.tar.xz
+      NFT_KEY_FILE: downloads/nftables.url
     steps:
       - name: Sprawdzamy wersję Python
         run: python3 -V
@@ -37,6 +42,22 @@ jobs:
         run: wget https://www.netfilter.org/projects/nftables/files/nftables-1.0.6.1.tar.xz
 
       - uses: actions/checkout@v4
+
+      - name: Przygotuj katalog i plik z URL do klucza cache
+        run: |
+          mkdir -p "$NFT_DIR"
+          printf '%s\n' "$NFT_URL" > "$NFT_KEY_FILE"
+
+      - name: Przywróć lub zapisz cache dla nftables
+        id: cache-nft
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.NFT_DIR }}/${{ env.NFT_FILE }}
+          key: nftables-${{ runner.os }}-${{ hashFiles(env.NFT_KEY_FILE) }}
+
+      - name: Pobierz nftables (jeśli brak w cache)
+        if: steps.cache-nft.outputs.cache-hit != 'true'
+        run: curl -fL "$NFT_URL" -o "$NFT_DIR/$NFT_FILE"
 
       - name: Wyświetl listę plików po checkout
         run: ls -la
