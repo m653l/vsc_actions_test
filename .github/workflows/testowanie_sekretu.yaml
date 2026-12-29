@@ -23,3 +23,21 @@ jobs:
         env:
           SEKRET_SRODOWISKA: ${{ secrets.sekret_srodowiska }}
         run: printf 'Sekret środowiska to %s\n' "$SEKRET_SRODOWISKA"
+
+      - uses: actions/checkout@v7
+
+      - name: Odszyfrowanie pliku
+        env:
+          HASLO_GPG: ${{ secrets.HASLO_GPG1 }}
+        run: |
+          umask 077
+          printf '%s\n' "$HASLO_GPG" |
+            gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+              --output "$RUNNER_TEMP/sekret.json" --decrypt sekret.json.gpg
+
+      - name: Sprawdzenie pliku odszyfrowanego
+        run: jq -r 'keys[]' "$RUNNER_TEMP/sekret.json"
+
+      - name: Usunięcie pliku odszyfrowanego
+        if: always()
+        run: rm -f -- "$RUNNER_TEMP/sekret.json"
