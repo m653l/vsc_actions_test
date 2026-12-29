@@ -6,7 +6,7 @@ on:
 jobs:
   testy_sekretu:
     runs-on: ubuntu-latest
-    environment: Produkcyjne
+    environment: Testowe
 
     steps:
       - name: Test sekretu repozytorium
