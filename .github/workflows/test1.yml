@@ -60,7 +60,12 @@ jobs:
         id: zmienna_jadro
         run: |
           JADRO=$(uname -a)
-          echo "Jądro w systemie to $JADRO" >> "$GITHUB_OUTPUT"
+          echo "Jądro w systemie to $JADRO"
+          {
+            echo 'JADRO<<EOF'
+            printf '%s\n' "$JADRO"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Wyświetl zawartość zmiennej jądro
         env:
