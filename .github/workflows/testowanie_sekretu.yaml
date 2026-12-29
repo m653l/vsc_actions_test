@@ -6,6 +6,7 @@ on:
 jobs:
   testy_sekretu:
     runs-on: ubuntu-latest
+    environment: Produkcyjne
 
     steps:
       - name: Test sekretu repozytorium
@@ -17,3 +18,8 @@ jobs:
         env:
           ZMIENNA_REPO: ${{ vars.Testowa_zmienna_repo }}
         run: printf 'Zmienna repozytorium to %s\n' "$ZMIENNA_REPO"
+
+      - name: Test sekretu środowiska
+        env:
+          SEKRET_SRODOWISKA: ${{ secrets.sekret_srodowiska }}
+        run: printf 'Sekret środowiska to %s\n' "$SEKRET_SRODOWISKA"
