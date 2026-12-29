@@ -57,12 +57,15 @@ jobs:
       #   run: curl -fL "$NFT_URL" -o "$NFT_DIR/$NFT_FILE"
 
       - name: Tworzenie zmiennej z wersją jądra systemu operacyjnego
+        id: zmienna_jadro
         run: |
           JADRO=$(uname -a)
           echo "Jądro w systemie to $JADRO"
 
       - name: Wyświetl zawartość zmiennej jądro
-        run: echo "Jądro w systemie to $JADRO"
+        env:
+          wersja_jadro: ${{ steps.zmienna_jadro.outputs.JADRO }}
+        run: echo "Jądro w systemie to $wersja_jadro"
 
       - name: Wyświetl listę plików po checkout
         run: ls -la
